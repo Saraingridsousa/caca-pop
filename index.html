@@ -7,7 +7,7 @@
 <meta name="description" content="CaçaPop! Um caça-palavras em português, com dez palavras novas por dia e uma internet cor-de-rosa.">
 <title>CaçaPop! — Caça-palavras diário</title>
 <link rel="icon" href="pixel.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script type="module" src="app.mjs"></script>
 </head>
 <body>
@@ -25,17 +25,18 @@
 <section class="window game" aria-labelledby="sobre-tema">
 <div class="titlebar"><span><b aria-hidden="true">▦</b> TABULEIRO.EXE</span><span class="windows" aria-hidden="true"><i>–</i><i>□</i><i>×</i></span></div>
 <div class="game-top"><div><p class="micro">TEMA DE HOJE</p><h2 id="sobre-tema">Carregando…</h2></div><button type="button" class="button help" id="ajuda-abre"><span aria-hidden="true">?</span> Como jogar</button></div>
-<div class="board-shell"><div id="tabuleiro" class="board" role="group" aria-label="Tabuleiro de caça-palavras" aria-describedby="toque-dica"></div></div>
-<div class="game-footer"><p id="toque-dica"><span aria-hidden="true">↗</span> Arraste ou toque na primeira e na última letra.</p><span class="board-size" aria-hidden="true">13 × 13</span></div>
+<div class="board-shell"><div id="tabuleiro" class="board" role="group" tabindex="-1" aria-label="Tabuleiro de caça-palavras" aria-describedby="toque-dica"></div></div>
+<div class="game-footer"><p id="toque-dica"><span aria-hidden="true">↗</span> Arraste ou toque na primeira e na última letra.</p><span class="board-size" aria-hidden="true">13 × 13</span><a class="button lista-atalho" href="#titulo-lista">Palavras ↓</a></div>
 <p class="sr-only" id="avisos" role="status" aria-atomic="true"></p>
 <noscript><p class="no-js">Ative o JavaScript para jogar o desafio diário.</p></noscript>
 </section>
 <aside class="lateral" aria-label="Palavras e progresso">
 <section class="window cartela" aria-labelledby="titulo-lista">
 <div class="titlebar hot"><span><b aria-hidden="true">♡</b> MINHA_LISTA.TXT</span><span class="windows" aria-hidden="true"><i>–</i><i>□</i><i>×</i></span></div>
-<div class="side-inner"><div class="list-head"><div><p class="micro">CHECKLIST</p><h2 id="titulo-lista">Palavras do dia</h2></div><span class="label" id="total">0/10</span></div>
+<div class="side-inner"><div class="list-head"><div><p class="micro">CHECKLIST</p><h2 id="titulo-lista" tabindex="-1">Palavras do dia</h2></div><span class="label" id="total">0/10</span></div>
 <progress max="10" value="0" id="progresso" aria-label="Palavras encontradas"></progress>
 <ul class="palavras" id="palavras"></ul>
+<a class="voltar-tabuleiro" href="#tabuleiro">↑ Voltar ao tabuleiro</a>
 <div id="final" class="final" hidden><strong>✦ Fase completa!</strong><p>Encontrou as 10 palavras do dia.</p><button class="button" id="compartilhar" type="button">Copiar meu resultado ↗</button></div>
 </div>
 </section>
