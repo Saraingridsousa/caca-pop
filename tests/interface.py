@@ -8,13 +8,21 @@ def coords(loc):
  return b['x']+b['width']/2,b['y']+b['height']/2
 with sync_playwright() as p:
  chromium=p.chromium.launch(executable_path=binary,args=['--no-sandbox','--disable-dev-shm-usage'])
- for w,h,touch in [(320,720,True),(390,844,True),(768,1024,True),(1366,900,False)]:
+ for w,h,touch in [(320,720,True),(390,844,True),(768,1024,True),(1194,834,True),(1366,1024,True),(1366,900,False)]:
   ctx=chromium.new_context(viewport={'width':w,'height':h},has_touch=touch,is_mobile=touch,timezone_id='America/Sao_Paulo')
   page=ctx.new_page(); errs=[];page.on('pageerror',lambda e: errs.append(str(e)))
   page.goto(origin)
   expect(page.locator('.cell')).to_have_count(169)
   expect(page.locator('#palavras li')).to_have_count(10)
   assert page.evaluate('document.documentElement.clientWidth===document.documentElement.scrollWidth'),w
+  jogo=page.locator(".game").bounding_box()
+  lista=page.locator(".cartela").bounding_box()
+  bilhete=page.locator(".memo").bounding_box()
+  if touch:
+   assert lista['y'] >= jogo['y']+jogo['height']-1, (w,jogo,lista)
+   assert bilhete['y'] >= lista['y']+lista['height']-1, (w,lista,bilhete)
+  else:
+   assert lista['x'] >= jogo['x']+jogo['width']-1, (w,jogo,lista)
   palavras=page.evaluate("async()=>{const m=await import('./jogo.mjs');return m.criarGrade(m.dataBrasilia()).words;}")
   cell=lambda i:page.locator(f'[data-celula="{i}"]')
   if touch:
