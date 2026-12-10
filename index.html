@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b9adff">
+<meta name="description" content="CaçaPop! Um caça-palavras em português, com dez palavras novas por dia e uma internet cor-de-rosa.">
+<title>CaçaPop! — Caça-palavras diário</title>
+<link rel="icon" href="pixel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#tabuleiro">Pular para o tabuleiro</a>
+<div class="desktop">
+<header class="banner">
+<div class="mast"><div class="filetab"><span aria-hidden="true">✦</span> CAÇAPOP.EXE</div><span class="desktopline">DESKTOP PESSOAL <b>·</b> EDIÇÃO DIÁRIA</span></div>
+<div class="hero-row">
+<div class="intro"><p class="eyebrow"><span></span> O CLUBE DO CAÇA-PALAVRAS</p><h1>Caça<span>Pop</span><i>!</i></h1><p class="strap">Dez palavras. Um tema por dia.</p></div>
+<div class="sticker"><img src="pixel.svg" alt="" width="166" height="132"><span aria-hidden="true" class="star star-one">✷</span><span aria-hidden="true" class="star star-two">✧</span><span aria-hidden="true" class="star star-three">✦</span></div>
+<div class="datebox"><span class="datepin" aria-hidden="true">✿</span><span class="micro">DESAFIO DE HOJE</span><time id="data"></time><span class="time" id="edicao"></span></div>
+</div>
+</header>
+<main class="mesa" id="principal">
+<section class="window game" aria-labelledby="sobre-tema">
+<div class="titlebar"><span><b aria-hidden="true">▦</b> TABULEIRO.EXE</span><span class="windows" aria-hidden="true"><i>–</i><i>□</i><i>×</i></span></div>
+<div class="game-top"><div><p class="micro">TEMA DE HOJE</p><h2 id="sobre-tema">Carregando…</h2></div><button type="button" class="button help" id="ajuda-abre"><span aria-hidden="true">?</span> Como jogar</button></div>
+<div class="board-shell"><div id="tabuleiro" class="board" role="group" aria-label="Tabuleiro de caça-palavras" aria-describedby="toque-dica"></div></div>
+<div class="game-footer"><p id="toque-dica"><span aria-hidden="true">↗</span> Arraste ou toque na primeira e na última letra.</p><span class="board-size" aria-hidden="true">13 × 13</span></div>
+<p class="sr-only" id="avisos" role="status" aria-atomic="true"></p>
+<noscript><p class="no-js">Ative o JavaScript para jogar o desafio diário.</p></noscript>
+</section>
+<aside class="lateral" aria-label="Palavras e progresso">
+<section class="window cartela" aria-labelledby="titulo-lista">
+<div class="titlebar hot"><span><b aria-hidden="true">♡</b> MINHA_LISTA.TXT</span><span class="windows" aria-hidden="true"><i>–</i><i>□</i><i>×</i></span></div>
+<div class="side-inner"><div class="list-head"><div><p class="micro">CHECKLIST</p><h2 id="titulo-lista">Palavras do dia</h2></div><span class="label" id="total">0/10</span></div>
+<progress max="10" value="0" id="progresso" aria-label="Palavras encontradas"></progress>
+<ul class="palavras" id="palavras"></ul>
+<div id="final" class="final" hidden><strong>✦ Fase completa!</strong><p>Encontrou as 10 palavras do dia.</p><button class="button" id="compartilhar" type="button">Copiar meu resultado ↗</button></div>
+</div>
+</section>
+<section class="window memo" aria-label="Próximo desafio">
+<div class="titlebar mint"><span><b aria-hidden="true">✦</b> BILHETE DO CLUBE</span><span class="windows" aria-hidden="true"><i>–</i><i>×</i></span></div>
+<div class="memo-body"><span class="heart" aria-hidden="true">♥</span><p><strong>Volta amanhã!</strong><br>O tabuleiro muda à meia-noite de Brasília.<span id="faltam"></span></p></div>
+</section>
+</aside>
+</main>
+<footer class="taskbar"><span><b aria-hidden="true">✦</b> CaçaPop!</span><span>Feito pra jogar um pouquinho por dia.</span><span class="save"><i></i> Progresso neste dispositivo</span></footer>
+</div>
+<dialog id="ajuda" aria-labelledby="titulo-ajuda">
+<div class="titlebar hot"><span>COMO_JOGAR.TXT</span><form method="dialog"><button class="close" aria-label="Fechar instruções">×</button></form></div>
+<div class="dialog-body"><h2 id="titulo-ajuda">É só ligar as letras!</h2><ol><li>Encontre uma palavra da lista. Ela pode ir na horizontal, vertical ou diagonal, nos dois sentidos.</li><li>Arraste sobre as letras ou toque na primeira e na última. No teclado, mova com as setas e confirme as pontas com Enter.</li><li>Os acentos ficam na lista, mas não aparecem na grade. Seu progresso fica neste navegador.</li></ol><form method="dialog"><button class="button">Bora jogar!</button></form></div>
+</dialog>
+</body>
+</html>
