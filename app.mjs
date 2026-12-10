@@ -93,9 +93,18 @@ function focar(i,novoFoco=false){
  if(novoFoco)botoes[cursor].focus({preventScroll:true});
 }
 function celula(el){const b=el?.closest?.('.cell');return b&&tabuleiro.contains(b)?Number(b.dataset.celula):null;}
-function naPosicao(e){return celula(document.elementFromPoint(e.clientX,e.clientY));}
+function naPosicao(e){
+ const direta=celula(document.elementFromPoint(e.clientX,e.clientY));
+ if(direta!==null||e.pointerType!=='touch')return direta;
+ const rect=tabuleiro.getBoundingClientRect(), x=e.clientX-rect.left, y=e.clientY-rect.top;
+ // O dedo não precisa acertar o pixel exato entre duas letras.
+ if(x < -4||y < -4||x > rect.width+4||y > rect.height+4)return null;
+ const linha=Math.max(0,Math.min(TAM-1,Math.floor(y/rect.height*TAM)));
+ const coluna=Math.max(0,Math.min(TAM-1,Math.floor(x/rect.width*TAM)));
+ return linha*TAM+coluna;
+}
 tabuleiro.addEventListener('pointerdown',e=>{
- const i=celula(e.target);
+ const i=naPosicao(e);
  if(i===null||!e.isPrimary||e.button!==0)return;
  e.preventDefault();
  ponteiro={id:e.pointerId,i,moveu:false};
