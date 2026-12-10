@@ -1,7 +1,8 @@
+import { carregarProgresso, guardarProgresso } from './arquivo.mjs';
 import { TAM, dataBrasilia, criarGrade, trecho, reconhecer } from './jogo.mjs';
 const $ = id => document.getElementById(id);
 const tabuleiro = $('tabuleiro'), lista = $('palavras'), avisos = $('avisos');
-const ARMAZENAMENTO = 'cacapop:v1:partida';
+const storage = () => {try{return window.localStorage;}catch{return null;}};
 const PALETA = ['#b9edd8','#ffcfe9','#fff0a8','#cfe7ff','#e4d1ff','#ffcdbb','#cff1ab','#f5cee0','#cde8f3','#ded1f4'];
 const dataBonita = new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 const horario = new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -30,17 +31,14 @@ function inicializar() {
   caixa.setAttribute('aria-hidden','true');t.textContent=w.rotulo.toLocaleUpperCase('pt-BR');
   li.append(caixa,t);itens.set(w.id,li);return li;
  }));
- try {
-  const obj=JSON.parse(localStorage.getItem(ARMAZENAMENTO));
-  if(obj?.data===data&&Array.isArray(obj?.achados)) for(const x of obj.achados){
-   const caminho=trecho(x?.[0],x?.[1]), w=reconhecer(jogo.cells,caminho,jogo.words);
-   if(w)achados.set(w.id,caminho);
-  }
- } catch {}
+ for(const x of carregarProgresso(storage(),data)){
+  const caminho=trecho(x[0],x[1]), w=reconhecer(jogo.cells,caminho,jogo.words);
+  if(w)achados.set(w.id,caminho);
+ }
  redesenhar();
 }
 function salvar() {
- try {localStorage.setItem(ARMAZENAMENTO,JSON.stringify({data:jogo.data,achados:[...achados.values()].map(c=>[c[0],c.at(-1)])}));}catch{}
+ guardarProgresso(storage(),jogo.data,[...achados.values()].map(c=>[c[0],c.at(-1)]));
 }
 function limparPrevia(){for(const i of previsual)botoes[i]?.classList.remove('preview');previsual=[];}
 function mostrar(a,b) {
