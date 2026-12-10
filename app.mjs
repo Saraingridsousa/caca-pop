@@ -55,5 +55,71 @@ function redesenhar() {
  $('progresso').value=achados.size;
  $('final').hidden=achados.size!==10;
 }
+function marcar(a,b){
+ const caminho=trecho(a,b), w=reconhecer(jogo.cells,caminho,jogo.words);
+ limpar();
+ erro.forEach(i=>botoes[i]?.classList.remove('nope'));erro=[];
+ if(!w){
+  erro=caminho.length>1?caminho:[a,b];
+  erro.forEach(i=>botoes[i]?.classList.add('nope'));
+  const data=jogo.data, xs=erro;
+  setTimeout(()=>{if(jogo.data===data)xs.forEach(i=>botoes[i]?.classList.remove('nope'));},260);
+  avisar('Não valeu desta vez. Procure uma das palavras da lista.');
+  return;
+ }
+ if(achados.has(w.id)){avisar('Você já encontrou '+w.rotulo+'.');return;}
+ achados.set(w.id,caminho);redesenhar();
+ if(achados.size===10){avisar('Fase completa! Dez de dez palavras.');return;}
+ avisar(w.rotulo+' encontrada. '+achados.size+' de 10.');
+}
+function escolher(i){
+ if(origem===null){origem=i;mostrar(i,null);avisar('Primeira letra marcada. Agora escolha a última.');}
+ else if(origem===i){limpar();avisar('Seleção cancelada.');}
+ else marcar(origem,i);
+}
+function focar(i,novoFoco=false){
+ if(!botoes[i])return;
+ botoes[cursor].tabIndex=-1;cursor=i;botoes[cursor].tabIndex=0;
+ if(novoFoco)botoes[cursor].focus({preventScroll:true});
+}
+function celula(el){const b=el?.closest?.('.cell');return b&&tabuleiro.contains(b)?Number(b.dataset.celula):null;}
+function naPosicao(e){return celula(document.elementFromPoint(e.clientX,e.clientY));}
+tabuleiro.addEventListener('pointerdown',e=>{
+ const i=celula(e.target);
+ if(i===null||!e.isPrimary||e.button!==0)return;
+ e.preventDefault();
+ ponteiro={id:e.pointerId,i,moveu:false};
+ focar(i,true);tabuleiro.setPointerCapture(e.pointerId);
+ if(origem===null)mostrar(i,null);
+});
+tabuleiro.addEventListener('pointermove',e=>{
+ if(ponteiro?.id!==e.pointerId)return;
+ const i=naPosicao(e);
+ if(i!==null&&i!==ponteiro.i)ponteiro.moveu=true;
+ if(ponteiro.moveu)mostrar(ponteiro.i,i);
+});
+tabuleiro.addEventListener('pointerup',e=>{
+ if(ponteiro?.id!==e.pointerId)return;
+ const {i,moveu}=ponteiro;ponteiro=null;
+ const b=naPosicao(e);
+ if(b===null){limpar();return;}
+ if(moveu&&i===b){limpar();return;}
+ if(moveu||i!==b)marcar(i,b);else escolher(i);
+});
+tabuleiro.addEventListener('pointercancel',()=>{ponteiro=null;limpar();});
+tabuleiro.addEventListener('click',e=>{
+ const i=celula(e.target);
+ if(e.detail===0&&i!==null){focar(i);escolher(i);}
+});
+tabuleiro.addEventListener('keydown',e=>{
+ const atual=celula(e.target);if(atual===null)return;
+ if(e.key==='Escape'){limpar();return;}
+ const d={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key];
+ if(!d)return;e.preventDefault();
+ const y=Math.floor(atual/TAM)+d[0],x=atual%TAM+d[1];
+ if(y<0||x<0||y>=TAM||x>=TAM)return;
+ focar(y*TAM+x,true);
+ if(origem!==null)mostrar(origem,cursor);
+});
 
 inicializar();
