@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const tabuleiro = $('tabuleiro'), lista = $('palavras'), avisos = $('avisos');
 const storage = () => {try{return window.localStorage;}catch{return null;}};
 const PALETA = ['#b9edd8','#ffcfe9','#fff0a8','#cfe7ff','#e4d1ff','#ffcdbb','#cff1ab','#f5cee0','#cde8f3','#ded1f4'];
-const horario = new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const horario = new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 const hojeInicial=dataBrasilia(), pedidoDia=new URL(location.href).searchParams.get('dia');
 let diaAberto=dataDisponivel(pedidoDia,hojeInicial)&&pedidoDia!==hojeInicial?pedidoDia:null, hojeVisto=hojeInicial;
 let jogo, botoes=[], itens=new Map(), achados=new Map();
@@ -22,7 +22,8 @@ function inicializar(hoje = dataBrasilia()) {
  $('rotulo-data').textContent=data===hoje?'DESAFIO DE HOJE':'EDIÇÃO DO ARQUIVO';
  $('sobre-rotulo').textContent=data===hoje?'TEMA DE HOJE':'TEMA DA EDIÇÃO';
  $('titulo-lista').textContent=data===hoje?'Palavras do dia':'Palavras da edição';
- $('final-texto').textContent=data===hoje?'Encontrou as 10 palavras do dia.':'Encontrou as 10 palavras desta edição.';
+ $('conquista-data').textContent=nomeDia(data)+' · '+jogo.tema;
+ if($('conquista').open)$('conquista').close();
  $('memo-titulo').textContent=data===hoje?'Volta amanhã!':'O desafio de hoje tá no ar.';
  $('ir-hoje').hidden=data===hoje;
  $('data').dateTime=data;
@@ -71,7 +72,7 @@ function redesenhar() {
  });
  $('total').textContent=achados.size+'/10';
  $('progresso').value=achados.size;
- $('final').hidden=achados.size!==10;
+ $('ver-conquista').hidden=achados.size!==10;
 }
 function marcar(a,b){
  const caminho=trecho(a,b,jogo.tam), w=reconhecer(jogo.cells,caminho,jogo.words);
@@ -87,7 +88,7 @@ function marcar(a,b){
  }
  if(achados.has(w.id)){avisar('Você já encontrou '+w.rotulo+'.');return;}
  achados.set(w.id,caminho);salvar();redesenhar();
- if(achados.size===10){avisar('Fase completa! Dez de dez palavras.');return;}
+ if(achados.size===10){avisar('Fase completa! Dez de dez palavras.');abrirConquista();return;}
  avisar(w.rotulo+' encontrada. '+achados.size+' de 10.');
 }
 function escolher(i){
@@ -150,13 +151,12 @@ tabuleiro.addEventListener('keydown',e=>{
 });
 $('ajuda-abre').addEventListener('click',()=>$('ajuda').showModal());
 $('ajuda').addEventListener('click',e=>{if(e.target===$('ajuda'))$('ajuda').close();});
-$('compartilhar').addEventListener('click',async()=>{
- const btn=$('compartilhar');
- const txt='CaçaPop! · '+$('data').textContent+'\n'+jogo.tema+' · 10/10 ✨\n'+urlDia(jogo.data).href;
- try {await navigator.clipboard.writeText(txt);btn.textContent='Resultado copiado ✓';avisar('Resultado copiado.');}
- catch {btn.textContent='Não consegui copiar';avisar('A cópia não ficou disponível neste navegador.');}
- setTimeout(()=>{btn.textContent='Copiar meu resultado ↗';},2100);
-});
+const conquista=$('conquista');
+function abrirConquista(){
+ if(!conquista.open)conquista.showModal();
+}
+$('ver-conquista').addEventListener('click',abrirConquista);
+conquista.addEventListener('click',e=>{if(e.target===conquista)conquista.close();});
 function urlDia(dia){
  const url=new URL(location.href);url.hash='';
  if(dia===dataBrasilia())url.searchParams.delete('dia');else url.searchParams.set('dia',dia);
@@ -182,11 +182,13 @@ function atualizarRelogio(){
  const hoje=dataBrasilia();
  inicializar(hoje);
  if(hoje!==hojeVisto){hojeVisto=hoje;atualizarCalendario();}
- const [h,m]=horario.format(new Date()).split(':').map(Number);
- const minutos=1440-(h*60+m), hh=Math.floor(minutos/60), mm=minutos%60;
- $('faltam').textContent='Próxima edição em '+(hh?hh+'h ':'')+String(mm).padStart(2,'0')+'min';
+ const [h,m,s]=horario.format(new Date()).split(':').map(Number);
+ const segundos=86400-(h*3600+m*60+s), hh=Math.floor(segundos/3600), mm=Math.floor(segundos/60)%60, ss=segundos%60;
+ const pad=n=>String(n).padStart(2,'0');
+ $('faltam').textContent='Próxima edição em '+(hh?hh+'h ':'')+pad(mm)+'min';
+ $('relogio-conquista').textContent=hh+'h '+pad(mm)+'min '+pad(ss)+'s';
 }
 atualizarRelogio();
-setInterval(atualizarRelogio,15000);
+setInterval(atualizarRelogio,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizarRelogio();});
 window.addEventListener('pageshow',atualizarRelogio);

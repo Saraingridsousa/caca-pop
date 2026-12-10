@@ -1,6 +1,7 @@
 from playwright.sync_api import sync_playwright, expect
 from pathlib import Path
 import os
+import re
 origin=os.getenv('CACAPOP_URL', 'http://127.0.0.1:8000/')
 binary=os.getenv('CHROME_BIN')
 def coords(loc):
@@ -47,10 +48,23 @@ with sync_playwright() as p:
    expect(page.locator('#total')).to_have_text('2/10')
    for m in palavras[2:]:
     g=m['caminho'];cell(g[0]).click();cell(g[-1]).click()
-   expect(page.locator('#final')).to_be_visible()
+   conquista=page.get_by_role('dialog',name='Você achou todas!')
+   expect(conquista).to_be_visible()
+   expect(conquista.locator('#conquista-data')).to_contain_text('10 de dezembro de 2026')
+   expect(conquista.locator('#relogio-conquista')).to_have_text(re.compile(r'^([23])h [0-5]\dmin [0-5]\ds$'))
+   conquista.get_by_role('button',name='Jogar edições anteriores').click()
+   calendario=page.get_by_role('dialog',name='Edições anteriores')
+   expect(calendario).to_be_visible()
+   expect(calendario.locator('[data-dia="2026-12-10"]')).to_have_accessible_name(re.compile('Concluída'))
+   calendario.get_by_role('button',name='Fechar calendário').click()
    expect(page.locator('#total')).to_have_text('10/10')
   valor=page.locator('#total').inner_text()
   page.reload();expect(page.locator('#total')).to_have_text(valor)
+  if not touch:
+   expect(page.locator('#conquista')).not_to_be_visible()
+   page.get_by_role('button',name='Ver conquista da edição').click()
+   expect(page.locator('#conquista')).to_be_visible()
+   page.get_by_role('button',name='Voltar ao tabuleiro').click()
   page.get_by_role('button',name='Como jogar').click();expect(page.get_by_role('dialog')).to_be_visible()
   page.get_by_role('button',name='Bora jogar!').click();expect(page.get_by_role('dialog')).not_to_be_visible()
   assert not errs, (w,errs)

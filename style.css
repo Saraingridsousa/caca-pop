@@ -61,7 +61,8 @@ h1,h2,p{margin:0}
 .game-footer{font-size:.73rem;color:#5e487b;padding-block:11px}
 .game-footer p span{color:#7337ac;font-size:.9rem;font-weight:900}
 .board-size{font:700 10px var(--mono);white-space:nowrap}
-.lateral{display:grid;gap:18px;align-items:start}\n.lista-atalho,.voltar-tabuleiro{display:none}
+.lateral{display:grid;gap:18px;align-items:start}
+.lista-atalho,.voltar-tabuleiro{display:none}
 .side-inner{padding:16px 17px 13px}
 .list-head{display:flex;justify-content:space-between;align-items:end;gap:6px;margin-bottom:10px}
 .list-head h2{font-size:clamp(1.15rem,2.5vw,1.5rem);letter-spacing:-.055em;margin-top:2px;line-height:1.2}
@@ -79,8 +80,6 @@ progress::-moz-progress-bar{background:#9862d0}
 .memo-body p strong{font-size:.9rem;color:#3e2d5c}
 .memo-body #faltam:not(:empty){display:block;font:700 10px var(--mono);margin-top:4px;color:#5d437b}
 .heart{font:900 24px var(--mono);color:#ad407f;text-shadow:2px 2px #f6bddf}
-.final{margin:12px 0 0;padding:9px 10px;background:#e6f9ed;border:1px dashed #70aa8d;color:#275c45}
-.final p{margin:2px 0 8px;font-size:.77rem}
 .taskbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:22px;padding:7px 9px;border:1px solid var(--outline);background:#ede4ff;box-shadow:inset 1px 1px #fff;font:700 10px/1.3 var(--mono);color:#574674}
 .taskbar>span:first-child{padding:3px 7px;background:#fcf3ff;border:1px solid #a58ab9;color:#503275}
 .save{display:flex;align-items:center;gap:5px;white-space:nowrap}
@@ -105,3 +104,18 @@ dialog::backdrop{background:#33205479}
 @media(max-width:630px){.desktop{width:calc(100% - 16px);padding-top:16px}.banner{margin-bottom:13px}.hero-row{grid-template-columns:minmax(0,1fr) 77px;gap:6px;padding:10px 0 0}.intro h1{font-size:clamp(3.2rem,13vw,4.8rem);margin-bottom:4px}.eyebrow{font-size:.55rem}.datebox{grid-column:1/-1;transform:none;min-width:0;display:flex;align-items:center;gap:8px;padding:4px 7px;margin-top:4px}.datebox time{font-size:.75rem;margin:0}.datebox .time{margin:0 0 0 auto;font-size:.6rem}.datebox .datepin{display:none}.sticker{width:77px}.star-one,.star-two{font-size:13px}.desktopline{font-size:.56rem}.mesa{gap:13px}.lateral{grid-template-columns:minmax(0,1fr);gap:12px}.titlebar{min-height:26px;font-size:.62rem}.side-inner{padding:8px 9px}.list-head{margin-bottom:6px}.list-head .micro{display:none}.list-head h2{font-size:.96rem}.label{padding:3px 5px}.palavras{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:6px}.palavras li{font-size:.63rem;min-height:24px;padding:3px}.palavras li span:first-child{height:10px;width:10px;flex-basis:10px;font-size:8px}.game-top,.game-footer{padding:7px 8px}.board-shell{width:calc(100% - 10px);padding:2px}.cell{font-size:clamp(.77rem,3.6vw,1.18rem);aspect-ratio:1}.board{gap:1px}.game-footer>p{flex:1;min-width:11em}.lista-atalho{padding-inline:7px}.memo-body{padding:7px 9px}.taskbar{margin-top:16px}.taskbar>span:nth-child(2){display:none}.window{box-shadow:3px 3px #ac97d5}}
 @media(max-width:340px){.palavras li{font-size:.57rem}.desktopline{letter-spacing:0}.game-footer{font-size:.64rem}.board-size{display:none}.game-top .micro{font-size:.6rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+
+.ver-conquista{margin-top:12px;display:block;background:#e6f9ed;color:#275c45}
+.conquista-body{padding:20px clamp(12px,5vw,28px);text-align:center;background:radial-gradient(ellipse at 50% 0,#f1d8ff 0,transparent 57%),var(--paper)}
+.trofeu{display:inline-block;color:#8a3370;font:900 2.6rem/1.15 var(--mono);text-shadow:2px 2px #f5adcd;margin-bottom:8px;animation:estrela .35s ease-out}
+.trofeu span{font-size:1.25rem;vertical-align:middle;color:#5e3796}
+@keyframes estrela{from{transform:scale(.75) rotate(-8deg);opacity:.55}}
+.conquista-body h2{font-size:clamp(1.5rem,7vw,2.14rem);letter-spacing:-.05em}
+#conquista-data{color:var(--muted);font-size:.83rem}
+.placar-conquista{font:900 1.75rem/1.05 var(--mono);color:#385147;margin:14px auto 10px;padding:9px 14px;max-width:240px;background:#dcf3e8;border:1px dashed #719c8e}
+.placar-conquista span,.proxima-conquista small{display:block;font:750 .71rem/1.3 var(--body);margin-top:3px}
+.proxima-conquista{margin:13px 0;font-size:.75rem;color:var(--muted)}
+.proxima-conquista strong{display:block;font:900 1.13rem/1.4 var(--mono);color:#532c78;font-variant-numeric:tabular-nums}
+.conquista-acoes{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.conquista-acoes .button{min-height:42px}
+@media(max-width:420px){.cell{font-size:clamp(.72rem,3.5vw,1.08rem)}}

@@ -7,9 +7,9 @@
 <meta name="description" content="CaçaPop! Um caça-palavras em português, com dez palavras novas por dia e uma internet cor-de-rosa.">
 <title>CaçaPop! — Caça-palavras diário</title>
 <link rel="icon" href="pixel.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="stylesheet" href="calendario.css">
-<script type="module" src="app.mjs?v=3"></script>
+<script type="module" src="app.mjs?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#tabuleiro">Pular para o tabuleiro</a>
@@ -38,7 +38,7 @@
 <progress max="10" value="0" id="progresso" aria-label="Palavras encontradas"></progress>
 <ul class="palavras" id="palavras"></ul>
 <a class="voltar-tabuleiro" href="#tabuleiro">↑ Voltar ao tabuleiro</a>
-<div id="final" class="final" hidden><strong>✦ Fase completa!</strong><p id="final-texto">Encontrou as 10 palavras do dia.</p><button class="button" id="compartilhar" type="button">Copiar meu resultado ↗</button></div>
+<button id="ver-conquista" class="button ver-conquista" type="button" aria-haspopup="dialog" hidden>✦ Ver conquista da edição</button>
 </div>
 </section>
 <section class="window memo" aria-label="Próximo desafio">
@@ -52,6 +52,18 @@
 <dialog id="ajuda" aria-labelledby="titulo-ajuda">
 <div class="titlebar hot"><span>COMO_JOGAR.TXT</span><form method="dialog"><button class="close" aria-label="Fechar instruções">×</button></form></div>
 <div class="dialog-body"><h2 id="titulo-ajuda">É só ligar as letras!</h2><ol><li>Encontre uma palavra da lista. Ela pode ir na horizontal, vertical ou diagonal, nos dois sentidos.</li><li>Arraste sobre as letras ou toque na primeira e na última. No teclado, mova com as setas e confirme as pontas com Enter.</li><li>Os acentos ficam na lista, mas não aparecem na grade. Seu progresso fica neste navegador.</li></ol><form method="dialog"><button class="button">Bora jogar!</button></form></div>
+</dialog>
+<dialog id="conquista" aria-labelledby="titulo-conquista" aria-describedby="conquista-data">
+<div class="titlebar hot"><span><b aria-hidden="true">✦</b> CONQUISTA.EXE</span><form method="dialog"><button class="close" aria-label="Fechar conquista">×</button></form></div>
+<div class="conquista-body">
+<div class="trofeu" aria-hidden="true"><span>✧</span> ★ <span>✧</span></div>
+<p class="micro">DESAFIO COMPLETO</p>
+<h2 id="titulo-conquista">Você achou todas!</h2>
+<p id="conquista-data"></p>
+<p class="placar-conquista">10 / 10 <span>palavras encontradas</span></p>
+<p class="proxima-conquista"><span>Próxima edição em</span><strong id="relogio-conquista"></strong><small>À meia-noite de Brasília</small></p>
+<div class="conquista-acoes"><button id="conquista-calendario" type="button" class="button" aria-haspopup="dialog">▦ Jogar edições anteriores</button><form method="dialog"><button class="button">Voltar ao tabuleiro</button></form></div>
+</div>
 </dialog>
 <dialog id="calendario" aria-labelledby="titulo-calendario">
 <div class="titlebar hot"><span><b aria-hidden="true">▦</b> CALENDARIO.EXE</span><form method="dialog"><button class="close" aria-label="Fechar calendário">×</button></form></div>

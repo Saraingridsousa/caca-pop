@@ -1,4 +1,4 @@
-import { INICIO_ARQUIVO, dataDisponivel, mesVizinho, diasDoMes, nomeDia } from './arquivo.mjs';
+import { INICIO_ARQUIVO, dataDisponivel, mesVizinho, diasDoMes, nomeDia } from './arquivo.mjs?v=3';
 const formatoMes=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'});
 export function montarCalendario({qualHoje,qualDia,contagem,escolher}) {
  const $=id=>document.getElementById(id);
@@ -32,9 +32,14 @@ export function montarCalendario({qualHoje,qualDia,contagem,escolher}) {
   lista.replaceChildren(fr);
  }
  function fecharCom(dia){dialog.close();escolher(dia);}
- abrir.addEventListener('click',()=>{
+ function abrirDialogo(){
   mes=qualDia().slice(0,7);desenhar();dialog.showModal();
   lista.querySelector('[aria-current="date"]')?.focus({preventScroll:true});
+ }
+ abrir.addEventListener('click',abrirDialogo);
+ $('conquista-calendario').addEventListener('click',()=>{
+  $('conquista').close();
+  abrirDialogo();
  });
  lista.addEventListener('click',e=>{
   const btn=e.target.closest('button[data-dia]');
