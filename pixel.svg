@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="132" viewBox="0 0 166 132">
+ <title>Computador retrô sorridente</title>
+ <g stroke="#3f3165" stroke-width="2.5" stroke-linejoin="round">
+  <path d="M31 21h93l16 12v60h-15L115 103H31l-13-10V33z" fill="#f8aeda"/>
+  <path d="M124 21v67l-9 15h13l12-10V33z" fill="#a58bea"/>
+  <path d="M21 34l10-10h88v65l-8 10H32l-11-9z" fill="#ffdcf3"/>
+  <path d="M33 33h75l6 7v41l-7 8H34l-7-7V41z" fill="#72569e"/>
+  <path d="M36 38h67l6 5v35l-6 6H37l-5-6V44z" fill="#b7ecda"/>
+  <path d="M55 101v9l-12 4v8h59v-8l-13-4v-9z" fill="#f8aeda"/>
+  <path d="M43 115h59v7H43z" fill="#a58bea"/>
+  <path d="M54 55v8m32-8v8m-25 7h4v4h8v-4h5" fill="none" stroke-linecap="square"/>
+ </g>
+ <path d="M46 67h9v4h-9zm39 0h9v4h-9z" fill="#f17ea9"/>
+ <path d="M35 47v-5h17" fill="none" stroke="#e5fcf3" stroke-width="3"/>
+ <path d="M130 48h5m-5 5h5m-5 5h5m-5 5h5" stroke="#72569e" stroke-width="2"/>
+ <circle cx="104" cy="94" r="2" fill="#8ce5b8"/><path d="M142 15h5v-5h9v5h5v9l-10 10-9-10z" fill="#ee72ad" stroke="#3f3165" stroke-width="2"/>
+ <path d="M10 49h5v5h5v5h-5v5h-5v-5H5v-5h5zM146 78h4v5h5v4h-5v5h-4v-5h-5v-4h5z" fill="#ffc969" stroke="#72569e" stroke-width="1.5"/>
+</svg>
