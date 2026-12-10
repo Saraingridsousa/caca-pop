@@ -131,5 +131,22 @@ tabuleiro.addEventListener('keydown',e=>{
  focar(y*TAM+x,true);
  if(origem!==null)mostrar(origem,cursor);
 });
-
-inicializar();
+$('ajuda-abre').addEventListener('click',()=>$('ajuda').showModal());
+$('ajuda').addEventListener('click',e=>{if(e.target===$('ajuda'))$('ajuda').close();});
+$('compartilhar').addEventListener('click',async()=>{
+ const btn=$('compartilhar');
+ const txt='CaçaPop! · '+$('data').textContent+'\n'+jogo.tema+' · 10/10 ✨\n'+location.href.split(/[?#]/)[0];
+ try {await navigator.clipboard.writeText(txt);btn.textContent='Resultado copiado ✓';avisar('Resultado copiado.');}
+ catch {btn.textContent='Não consegui copiar';avisar('A cópia não ficou disponível neste navegador.');}
+ setTimeout(()=>{btn.textContent='Copiar meu resultado ↗';},2100);
+});
+function atualizarRelogio(){
+ inicializar();
+ const [h,m]=horario.format(new Date()).split(':').map(Number);
+ const minutos=1440-(h*60+m), hh=Math.floor(minutos/60), mm=minutos%60;
+ $('faltam').textContent='Próxima edição em '+(hh?hh+'h ':'')+String(mm).padStart(2,'0')+'min';
+}
+atualizarRelogio();
+setInterval(atualizarRelogio,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizarRelogio();});
+window.addEventListener('pageshow',atualizarRelogio);
