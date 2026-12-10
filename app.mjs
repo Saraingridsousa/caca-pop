@@ -1,22 +1,30 @@
-import { carregarProgresso, guardarProgresso } from './arquivo.mjs';
+import { carregarProgresso, guardarProgresso, dataDisponivel, nomeDia } from './arquivo.mjs';
+import { montarCalendario } from './calendario.mjs';
 import { TAM, dataBrasilia, criarGrade, trecho, reconhecer } from './jogo.mjs';
 const $ = id => document.getElementById(id);
 const tabuleiro = $('tabuleiro'), lista = $('palavras'), avisos = $('avisos');
 const storage = () => {try{return window.localStorage;}catch{return null;}};
 const PALETA = ['#b9edd8','#ffcfe9','#fff0a8','#cfe7ff','#e4d1ff','#ffcdbb','#cff1ab','#f5cee0','#cde8f3','#ded1f4'];
-const dataBonita = new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 const horario = new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const hojeInicial=dataBrasilia(), pedidoDia=new URL(location.href).searchParams.get('dia');
+let diaAberto=dataDisponivel(pedidoDia,hojeInicial)&&pedidoDia!==hojeInicial?pedidoDia:null, hojeVisto=hojeInicial;
 let jogo, botoes=[], itens=new Map(), achados=new Map();
 let origem=null, ponteiro=null, cursor=0, previsual=[], erro=[];
 function avisar(msg) { avisos.textContent = msg; }
-function inicializar() {
- const data=dataBrasilia();
+function inicializar(hoje = dataBrasilia()) {
+ const data=diaAberto??hoje;
  if(jogo?.data===data)return;
  jogo=criarGrade(data);
  origem=null;ponteiro=null;cursor=0;previsual=[];erro=[];achados=new Map();itens=new Map();
- $('data').textContent=dataBonita.format(new Date(data+'T12:00:00Z'));
+ $('data').textContent=nomeDia(data);
+ $('rotulo-data').textContent=data===hoje?'DESAFIO DE HOJE':'EDIÇÃO DO ARQUIVO';
+ $('sobre-rotulo').textContent=data===hoje?'TEMA DE HOJE':'TEMA DA EDIÇÃO';
+ $('titulo-lista').textContent=data===hoje?'Palavras do dia':'Palavras da edição';
+ $('final-texto').textContent=data===hoje?'Encontrou as 10 palavras do dia.':'Encontrou as 10 palavras desta edição.';
+ $('memo-titulo').textContent=data===hoje?'Volta amanhã!':'O desafio de hoje tá no ar.';
+ $('ir-hoje').hidden=data===hoje;
  $('data').dateTime=data;
- $('edicao').textContent='EDIÇÃO #'+String(Math.max(1,jogo.edicao)).padStart(3,'0');
+ $('edicao').textContent=jogo.edicao>0?'EDIÇÃO #'+String(jogo.edicao).padStart(3,'0'):'ARQUIVO';
  $('sobre-tema').textContent=jogo.tema;
  const fr=document.createDocumentFragment();
  botoes=jogo.cells.map((letra,i)=>{
@@ -142,13 +150,36 @@ $('ajuda-abre').addEventListener('click',()=>$('ajuda').showModal());
 $('ajuda').addEventListener('click',e=>{if(e.target===$('ajuda'))$('ajuda').close();});
 $('compartilhar').addEventListener('click',async()=>{
  const btn=$('compartilhar');
- const txt='CaçaPop! · '+$('data').textContent+'\n'+jogo.tema+' · 10/10 ✨\n'+location.href.split(/[?#]/)[0];
+ const txt='CaçaPop! · '+$('data').textContent+'\n'+jogo.tema+' · 10/10 ✨\n'+urlDia(jogo.data).href;
  try {await navigator.clipboard.writeText(txt);btn.textContent='Resultado copiado ✓';avisar('Resultado copiado.');}
  catch {btn.textContent='Não consegui copiar';avisar('A cópia não ficou disponível neste navegador.');}
  setTimeout(()=>{btn.textContent='Copiar meu resultado ↗';},2100);
 });
+function urlDia(dia){
+ const url=new URL(location.href);url.hash='';
+ if(dia===dataBrasilia())url.searchParams.delete('dia');else url.searchParams.set('dia',dia);
+ return url;
+}
+function selecionar(dia){
+ const hoje=dataBrasilia();
+ if(!dataDisponivel(dia,hoje))return;
+ diaAberto=dia===hoje?null:dia;
+ history.replaceState(null,'',urlDia(dia));
+ inicializar(hoje);
+ $('sobre-tema').focus({preventScroll:true});
+ $('sobre-tema').scrollIntoView({block:'nearest'});
+ avisar('Edição de '+nomeDia(dia)+' aberta. Tema: '+jogo.tema+'.');
+}
+$('ir-hoje').addEventListener('click',()=>selecionar(dataBrasilia()));
+$('abrir-calendario').hidden=false;
+const atualizarCalendario=montarCalendario({
+ qualHoje:dataBrasilia,qualDia:()=>jogo.data,
+ contagem:dia=>carregarProgresso(storage(),dia).length,escolher:selecionar,
+});
 function atualizarRelogio(){
- inicializar();
+ const hoje=dataBrasilia();
+ inicializar(hoje);
+ if(hoje!==hojeVisto){hojeVisto=hoje;atualizarCalendario();}
  const [h,m]=horario.format(new Date()).split(':').map(Number);
  const minutos=1440-(h*60+m), hh=Math.floor(minutos/60), mm=minutos%60;
  $('faltam').textContent='Próxima edição em '+(hh?hh+'h ':'')+String(mm).padStart(2,'0')+'min';
