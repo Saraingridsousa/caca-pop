@@ -1,0 +1,32 @@
+.abrir-calendario{min-height:34px;white-space:nowrap;letter-spacing:.025em;background:#ffd5ef}
+.abrir-calendario span{font-size:.95rem;vertical-align:middle;margin-right:2px}
+.datebox .ir-hoje{display:block;width:100%;margin-top:6px;min-height:30px;font-size:.68rem}
+#calendario{width:min(458px,calc(100% - 24px));max-height:calc(100dvh - 24px)}
+.calendario-body{padding:clamp(10px,3.25vw,18px)}
+.calendario-body>p{font-size:.76rem;color:var(--muted);margin:4px 0 12px}
+.mes-nav,.calendario-rodape{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mes-nav{margin-bottom:8px}
+.mes-nav .button{min-width:38px;padding:4px;font-size:.88rem}
+.mes-nav .button:disabled{opacity:.5;cursor:default;box-shadow:none}
+.mes-nav h3{font-size:clamp(.86rem,3.2vw,1.04rem);text-transform:capitalize;text-align:center;margin:0}
+.semana,.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.semana{font:750 10px var(--mono);color:var(--muted);margin-bottom:6px}
+.dia{position:relative;display:grid;place-items:center;min-height:38px;padding:3px 0;border:1px solid #b19acb;background:#f6efff;color:var(--ink);font:800 .84rem var(--mono)}
+button.dia:hover{background:#e7d7ff}
+.dia small{position:absolute;right:3px;bottom:2px;font-size:9px;line-height:1}
+.dia.concluido{background:#ceefde;border-color:#7dad9a}
+.dia.andamento{background:#fff0be;border-color:#b5a16a}
+.dia.hoje{outline:1px dashed #9b3576;outline-offset:-4px}
+.dia[aria-current="date"]{border:2px solid #8b3377}
+.dia.bloqueado{background:none;border-color:#eee6f3;color:#9d90ab}
+.calendario-rodape{margin-top:11px;flex-wrap:wrap}
+.calendario-rodape p{font-size:.68rem;color:var(--muted)}
+.calendario-rodape b{display:inline-block;color:#623c85}
+.calendario-rodape b:nth-child(2){margin-left:5px}
+@media(max-width:630px){
+ .mast .desktopline{display:none}
+ .datebox{flex-wrap:wrap}
+ .datebox .ir-hoje{margin-top:0;min-height:32px;width:auto}
+ .abrir-calendario{min-height:36px}
+}
+@media(max-width:350px){.semana,.dias{gap:3px}.dia{min-height:36px}}

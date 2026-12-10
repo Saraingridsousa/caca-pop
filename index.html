@@ -8,23 +8,24 @@
 <title>CaçaPop! — Caça-palavras diário</title>
 <link rel="icon" href="pixel.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="calendario.css">
 <script type="module" src="app.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#tabuleiro">Pular para o tabuleiro</a>
 <div class="desktop">
 <header class="banner">
-<div class="mast"><div class="filetab"><span aria-hidden="true">✦</span> CAÇAPOP.EXE</div><span class="desktopline">DESKTOP PESSOAL <b>·</b> EDIÇÃO DIÁRIA</span></div>
+<div class="mast"><div class="filetab"><span aria-hidden="true">✦</span> CAÇAPOP.EXE</div><span class="desktopline">DESKTOP PESSOAL <b>·</b> EDIÇÃO DIÁRIA</span><button type="button" class="button abrir-calendario" id="abrir-calendario" aria-haspopup="dialog" hidden><span aria-hidden="true">▦</span> Calendário</button></div>
 <div class="hero-row">
 <div class="intro"><p class="eyebrow"><span></span> O CLUBE DO CAÇA-PALAVRAS</p><h1>Caça<span>Pop</span><i>!</i></h1><p class="strap">Dez palavras. Um tema por dia.</p></div>
 <div class="sticker"><img src="pixel.svg" alt="" width="166" height="132"><span aria-hidden="true" class="star star-one">✷</span><span aria-hidden="true" class="star star-two">✧</span><span aria-hidden="true" class="star star-three">✦</span></div>
-<div class="datebox"><span class="datepin" aria-hidden="true">✿</span><span class="micro">DESAFIO DE HOJE</span><time id="data"></time><span class="time" id="edicao"></span></div>
+<div class="datebox"><span class="datepin" aria-hidden="true">✿</span><span class="micro" id="rotulo-data">DESAFIO DE HOJE</span><time id="data"></time><span class="time" id="edicao"></span><button type="button" class="button ir-hoje" id="ir-hoje" hidden>↩ Voltar para hoje</button></div>
 </div>
 </header>
 <main class="mesa" id="principal">
 <section class="window game" aria-labelledby="sobre-tema">
 <div class="titlebar"><span><b aria-hidden="true">▦</b> TABULEIRO.EXE</span><span class="windows" aria-hidden="true"><i>–</i><i>□</i><i>×</i></span></div>
-<div class="game-top"><div><p class="micro">TEMA DE HOJE</p><h2 id="sobre-tema">Carregando…</h2></div><button type="button" class="button help" id="ajuda-abre"><span aria-hidden="true">?</span> Como jogar</button></div>
+<div class="game-top"><div><p class="micro" id="sobre-rotulo">TEMA DE HOJE</p><h2 id="sobre-tema" tabindex="-1">Carregando…</h2></div><button type="button" class="button help" id="ajuda-abre"><span aria-hidden="true">?</span> Como jogar</button></div>
 <div class="board-shell"><div id="tabuleiro" class="board" role="group" tabindex="-1" aria-label="Tabuleiro de caça-palavras" aria-describedby="toque-dica"></div></div>
 <div class="game-footer"><p id="toque-dica"><span aria-hidden="true">↗</span> Arraste ou toque na primeira e na última letra.</p><span class="board-size" aria-hidden="true">13 × 13</span><a class="button lista-atalho" href="#titulo-lista">Palavras ↓</a></div>
 <p class="sr-only" id="avisos" role="status" aria-atomic="true"></p>
@@ -37,12 +38,12 @@
 <progress max="10" value="0" id="progresso" aria-label="Palavras encontradas"></progress>
 <ul class="palavras" id="palavras"></ul>
 <a class="voltar-tabuleiro" href="#tabuleiro">↑ Voltar ao tabuleiro</a>
-<div id="final" class="final" hidden><strong>✦ Fase completa!</strong><p>Encontrou as 10 palavras do dia.</p><button class="button" id="compartilhar" type="button">Copiar meu resultado ↗</button></div>
+<div id="final" class="final" hidden><strong>✦ Fase completa!</strong><p id="final-texto">Encontrou as 10 palavras do dia.</p><button class="button" id="compartilhar" type="button">Copiar meu resultado ↗</button></div>
 </div>
 </section>
 <section class="window memo" aria-label="Próximo desafio">
 <div class="titlebar mint"><span><b aria-hidden="true">✦</b> BILHETE DO CLUBE</span><span class="windows" aria-hidden="true"><i>–</i><i>×</i></span></div>
-<div class="memo-body"><span class="heart" aria-hidden="true">♥</span><p><strong>Volta amanhã!</strong><br>O tabuleiro muda à meia-noite de Brasília.<span id="faltam"></span></p></div>
+<div class="memo-body"><span class="heart" aria-hidden="true">♥</span><p><strong id="memo-titulo">Volta amanhã!</strong><br>O tabuleiro muda à meia-noite de Brasília.<span id="faltam"></span></p></div>
 </section>
 </aside>
 </main>
@@ -51,6 +52,17 @@
 <dialog id="ajuda" aria-labelledby="titulo-ajuda">
 <div class="titlebar hot"><span>COMO_JOGAR.TXT</span><form method="dialog"><button class="close" aria-label="Fechar instruções">×</button></form></div>
 <div class="dialog-body"><h2 id="titulo-ajuda">É só ligar as letras!</h2><ol><li>Encontre uma palavra da lista. Ela pode ir na horizontal, vertical ou diagonal, nos dois sentidos.</li><li>Arraste sobre as letras ou toque na primeira e na última. No teclado, mova com as setas e confirme as pontas com Enter.</li><li>Os acentos ficam na lista, mas não aparecem na grade. Seu progresso fica neste navegador.</li></ol><form method="dialog"><button class="button">Bora jogar!</button></form></div>
+</dialog>
+<dialog id="calendario" aria-labelledby="titulo-calendario">
+<div class="titlebar hot"><span><b aria-hidden="true">▦</b> CALENDARIO.EXE</span><form method="dialog"><button class="close" aria-label="Fechar calendário">×</button></form></div>
+<div class="dialog-body calendario-body">
+<h2 id="titulo-calendario">Edições anteriores</h2>
+<p>Escolha um dia para jogar ou continuar. As grades de arquivo começam em 1º de dezembro de 2026.</p>
+<div class="mes-nav"><button type="button" class="button" id="mes-anterior" aria-label="Mês anterior">←</button><h3 id="mes-calendario" aria-live="polite"></h3><button type="button" class="button" id="mes-seguinte" aria-label="Mês seguinte">→</button></div>
+<div class="semana" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+<div id="dias-calendario" class="dias" role="group" aria-label="Dias deste mês"></div>
+<div class="calendario-rodape"><p><b>✓</b> Concluída <b>•</b> Em andamento</p><button type="button" class="button" id="calendario-hoje">Voltar para hoje</button></div>
+</div>
 </dialog>
 </body>
 </html>
