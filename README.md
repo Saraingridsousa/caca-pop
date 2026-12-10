@@ -1,10 +1,10 @@
 # ✦ CaçaPop!
 
-Caça-palavras diário em português com visual de desktop dos anos 2000. Um tema e dez palavras a cada edição, com uma grade de 13 × 13. As edições viram à meia-noite no fuso de Brasília (`America/Sao_Paulo`).
+Caça-palavras diário em português com visual de desktop dos anos 2000. Um tema e dez palavras a cada edição, com uma grade de 13 × 13. Abra **Calendário** para revisitar qualquer edição desde 1º de dezembro de 2026. As edições viram à meia-noite no fuso de Brasília (`America/Sao_Paulo`).
 
 - Arraste ou marque a primeira e a última letra. No teclado, use as setas e Enter (Esc limpa a seleção).
 - O jogo aceita palavras na horizontal, vertical ou diagonal, em ambos os sentidos. A cartela preserva acentos e hífens; a grade contém apenas letras de A a Z.
-- O mesmo dia tem a mesma grade para todo mundo. Não há contas, rastreamento ou servidor de aplicação. O navegador guarda o progresso localmente.
+- O mesmo dia tem a mesma grade para todo mundo. Não há contas, rastreamento ou servidor de aplicação. O navegador guarda o progresso de cada data separadamente, inclusive a partida da primeira versão.
 - HTML, CSS e JavaScript nativos. Ilustrações vetoriais próprias; as referências visuais não foram copiadas.
 
 ## Rodar localmente
@@ -18,9 +18,9 @@ Abra `http://localhost:8000`. O servidor local é necessário para carregar os m
 ## Testes
 
 ```sh
-node --test jogo.test.mjs
+node --test *.test.mjs
 ```
 
 As palavras e temas estão em `temas.mjs`; a geração por data, em `jogo.mjs`; os controles e o progresso, em `app.mjs`.
 
-Para rodar o teste opcional de interface, instale `playwright` no Python e o Chromium (`python -m playwright install chromium`), deixe o servidor local ativo e execute `python tests/interface.py`. O teste inclui toques, arraste, teclado, fim de partida e persistência em diferentes tamanhos de tela.
+Para rodar o teste opcional de interface, instale `playwright` no Python e o Chromium (`python -m playwright install chromium`), deixe o servidor local ativo e execute `python tests/interface.py` e `python tests/calendario.py`. O teste inclui toques, arraste, teclado, fim de partida e persistência em diferentes tamanhos de tela.
