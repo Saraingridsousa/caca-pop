@@ -1,5 +1,7 @@
 import { TEMAS } from './temas.mjs';
 export const TAM = 13;
+export const INICIO_GRADE_AMPLA = '2026-12-10';
+export const tamanhoGrade = data => data >= INICIO_GRADE_AMPLA ? 16 : TAM;
 const DIA = 86_400_000;
 const ABERTURA = Date.UTC(2026, 11, 9)/DIA;
 const DIRECOES = [[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]];
@@ -34,13 +36,13 @@ export function trecho(a,b,tam=TAM) {
 }
 const letras = 'AAAAAABCDEEEEEEFGHIIIIJLMNNNOOOOOPQRRRSSTTTUUUVXZ';
 export function criarGrade(data) {
- const dia=diaUTC(data), n=dia-ABERTURA;
+ const dia=diaUTC(data), n=dia-ABERTURA, tam=tamanhoGrade(data);
  if(!Number.isInteger(dia))throw new TypeError('Data inválida');
  const [tema,pool]=TEMAS[modulo(n,TEMAS.length)];
  const words=embaralhar(pool.split(',').map(rotulo=>({rotulo,id:normalizar(rotulo)})),rng(dia^0x17734a15)).slice(0,10);
  const ordem=[...words].sort((a,b)=>b.id.length-a.id.length);
  for(let rodada=0;rodada<60;rodada++) {
-  const r=rng(dia+107*rodada), cells=Array(TAM*TAM).fill(''), caminhos=new Map();
+  const r=rng(dia+107*rodada), cells=Array(tam*tam).fill(''), caminhos=new Map();
   // Três horizontais, três verticais e quatro diagonais, algumas invertidas.
   const rotas=embaralhar([0,0,4,1,1,5,2,3,6,7],r);
   for(const [k,w] of ordem.entries()){
@@ -48,12 +50,25 @@ export function criarGrade(data) {
    for(const d of [rotas[k],...embaralhar(DIRECOES.map((_,i)=>i).filter(i=>i!==rotas[k]),r)]) {
     const [dr,dc]=DIRECOES[d];
     for(let i=0;i<cells.length;i++){
-     const t=Math.floor(i/TAM), c=i%TAM, l=w.id.length-1, tt=t+l*dr, cc=c+l*dc;
-     if(tt<0||tt>=TAM||cc<0||cc>=TAM)continue;
-     const caminho=Array.from(w.id,(_,p)=>i+p*(dr*TAM+dc));
+     const t=Math.floor(i/tam), c=i%tam, l=w.id.length-1, tt=t+l*dr, cc=c+l*dc;
+     if(tt<0||tt>=tam||cc<0||cc>=tam)continue;
+     const caminho=Array.from(w.id,(_,p)=>i+p*(dr*tam+dc));
      if(caminho.every((j,p)=>!cells[j]||cells[j]===w.id[p])){
       const cruza=caminho.filter(j=>cells[j]).length;
-      if(cruza<w.id.length)candidatas.push([caminho,cruza*1.65+r()*3]);
+      if(cruza<w.id.length){
+       const ruido=r()*3;
+       let peso=cruza*1.65+ruido;
+       if(tam!==TAM){
+        let vizinhas=0;
+        for(const j of caminho) {
+         const y=Math.floor(j/tam), x=j%tam;
+         for(const [dy,dx] of DIRECOES)
+          if(y+dy>=0&&y+dy<tam&&x+dx>=0&&x+dx<tam&&cells[(y+dy)*tam+x+dx])vizinhas++;
+        }
+        peso=ruido-cruza*7-vizinhas*.9;
+       }
+       candidatas.push([caminho,peso]);
+      }
      }
     }
     if(candidatas.length)break;
@@ -64,7 +79,7 @@ export function criarGrade(data) {
   }
   if(caminhos.size!==10)continue;
   for (let i=0;i<cells.length;i++) if(!cells[i])cells[i]=letras[Math.floor(r()*letras.length)];
-  return {data,edicao:n+1,tema,cells,words:words.map(w=>({...w,caminho:caminhos.get(w.id)})).sort((a,b)=>a.rotulo.localeCompare(b.rotulo,'pt-BR'))};
+  return {data,tam,edicao:n+1,tema,cells,words:words.map(w=>({...w,caminho:caminhos.get(w.id)})).sort((a,b)=>a.rotulo.localeCompare(b.rotulo,'pt-BR'))};
  }
  throw new Error('Sem posição para todas as palavras.');
 }

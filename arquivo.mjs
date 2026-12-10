@@ -1,3 +1,4 @@
+import { tamanhoGrade } from './jogo.mjs?v=3';
 export const INICIO_ARQUIVO = '2026-12-01';
 const LEGADO = 'cacapop:v1:partida';
 const CHAVE_DIA = 'cacapop:v2:dia:';
@@ -22,20 +23,21 @@ export function diasDoMes(mes) {
  vizinho.setUTCMonth(vizinho.getUTCMonth()+1);vizinho.setUTCDate(0);
  return {espacos:primeiro.getUTCDay(),dias:Array.from({length:vizinho.getUTCDate()},(_,i)=>mes+'-'+String(i+1).padStart(2,'0'))};
 }
-function pares(lista) {
+function pares(lista,dia) {
  if(!Array.isArray(lista))return [];
- const p=lista.filter(x=>Array.isArray(x)&&x.length===2&&x[0]!==x[1]&&x.every(i=>Number.isInteger(i)&&i>=0&&i<169))
+ const limite=tamanhoGrade(dia)**2;
+ const p=lista.filter(x=>Array.isArray(x)&&x.length===2&&x[0]!==x[1]&&x.every(i=>Number.isInteger(i)&&i>=0&&i<limite))
  .map(x=>x[0]<x[1]?x:[x[1],x[0]]);
  return [...new Map(p.map(x=>[x.join(','),x])).values()].slice(0,10);
 }
 export function carregarProgresso(storage,dia) {
  try {
   const ja=storage?.getItem(CHAVE_DIA+dia);
-  if(ja!==null&&ja!==undefined)return pares(JSON.parse(ja));
+  if(ja!==null&&ja!==undefined)return pares(JSON.parse(ja),dia);
   const anterior=JSON.parse(storage?.getItem(LEGADO)??'null');
-  return anterior?.data===dia?pares(anterior.achados):[];
+  return anterior?.data===dia?pares(anterior.achados,dia):[];
  } catch {return [];}
 }
 export function guardarProgresso(storage,dia,lista) {
- try {storage?.setItem(CHAVE_DIA+dia,JSON.stringify(pares(lista)));}catch{}
+ try {storage?.setItem(CHAVE_DIA+dia,JSON.stringify(pares(lista,dia)));}catch{}
 }

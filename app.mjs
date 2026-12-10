@@ -1,6 +1,6 @@
-import { carregarProgresso, guardarProgresso, dataDisponivel, nomeDia } from './arquivo.mjs';
-import { montarCalendario } from './calendario.mjs';
-import { TAM, dataBrasilia, criarGrade, trecho, reconhecer } from './jogo.mjs';
+import { carregarProgresso, guardarProgresso, dataDisponivel, nomeDia } from './arquivo.mjs?v=3';
+import { montarCalendario } from './calendario.mjs?v=3';
+import { dataBrasilia, criarGrade, trecho, reconhecer } from './jogo.mjs?v=3';
 const $ = id => document.getElementById(id);
 const tabuleiro = $('tabuleiro'), lista = $('palavras'), avisos = $('avisos');
 const storage = () => {try{return window.localStorage;}catch{return null;}};
@@ -15,6 +15,8 @@ function inicializar(hoje = dataBrasilia()) {
  const data=diaAberto??hoje;
  if(jogo?.data===data)return;
  jogo=criarGrade(data);
+ tabuleiro.style.setProperty('--colunas',jogo.tam);
+ $('medida-grade').textContent=jogo.tam+' × '+jogo.tam;
  origem=null;ponteiro=null;cursor=0;previsual=[];erro=[];achados=new Map();itens=new Map();
  $('data').textContent=nomeDia(data);
  $('rotulo-data').textContent=data===hoje?'DESAFIO DE HOJE':'EDIÇÃO DO ARQUIVO';
@@ -30,7 +32,7 @@ function inicializar(hoje = dataBrasilia()) {
  botoes=jogo.cells.map((letra,i)=>{
   const b=document.createElement('button');
   b.type='button'; b.className='cell'; b.dataset.celula=i; b.textContent=letra; b.tabIndex=i===0?0:-1;
-  b.setAttribute('aria-label',letra+', linha '+(Math.floor(i/TAM)+1)+', coluna '+(i%TAM+1));
+  b.setAttribute('aria-label',letra+', linha '+(Math.floor(i/jogo.tam)+1)+', coluna '+(i%jogo.tam+1));
   fr.append(b);return b;
  });
  tabuleiro.replaceChildren(fr);
@@ -40,7 +42,7 @@ function inicializar(hoje = dataBrasilia()) {
   li.append(caixa,t);itens.set(w.id,li);return li;
  }));
  for(const x of carregarProgresso(storage(),data)){
-  const caminho=trecho(x[0],x[1]), w=reconhecer(jogo.cells,caminho,jogo.words);
+  const caminho=trecho(x[0],x[1],jogo.tam), w=reconhecer(jogo.cells,caminho,jogo.words);
   if(w)achados.set(w.id,caminho);
  }
  redesenhar();
@@ -52,7 +54,7 @@ function limparPrevia(){for(const i of previsual)botoes[i]?.classList.remove('pr
 function mostrar(a,b) {
  limparPrevia();
  if(a===null)return;
- const c=b===null?[a]:trecho(a,b);
+ const c=b===null?[a]:trecho(a,b,jogo.tam);
  previsual=c.length?c:[a];for(const i of previsual)botoes[i].classList.add('preview');
 }
 function limpar() {origem=null;limparPrevia();}
@@ -72,7 +74,7 @@ function redesenhar() {
  $('final').hidden=achados.size!==10;
 }
 function marcar(a,b){
- const caminho=trecho(a,b), w=reconhecer(jogo.cells,caminho,jogo.words);
+ const caminho=trecho(a,b,jogo.tam), w=reconhecer(jogo.cells,caminho,jogo.words);
  limpar();
  erro.forEach(i=>botoes[i]?.classList.remove('nope'));erro=[];
  if(!w){
@@ -105,9 +107,9 @@ function naPosicao(e){
  const rect=tabuleiro.getBoundingClientRect(), x=e.clientX-rect.left, y=e.clientY-rect.top;
  // O dedo não precisa acertar o pixel exato entre duas letras.
  if(x < -4||y < -4||x > rect.width+4||y > rect.height+4)return null;
- const linha=Math.max(0,Math.min(TAM-1,Math.floor(y/rect.height*TAM)));
- const coluna=Math.max(0,Math.min(TAM-1,Math.floor(x/rect.width*TAM)));
- return linha*TAM+coluna;
+ const linha=Math.max(0,Math.min(jogo.tam-1,Math.floor(y/rect.height*jogo.tam)));
+ const coluna=Math.max(0,Math.min(jogo.tam-1,Math.floor(x/rect.width*jogo.tam)));
+ return linha*jogo.tam+coluna;
 }
 tabuleiro.addEventListener('pointerdown',e=>{
  const i=naPosicao(e);
@@ -141,9 +143,9 @@ tabuleiro.addEventListener('keydown',e=>{
  if(e.key==='Escape'){limpar();return;}
  const d={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key];
  if(!d)return;e.preventDefault();
- const y=Math.floor(atual/TAM)+d[0],x=atual%TAM+d[1];
- if(y<0||x<0||y>=TAM||x>=TAM)return;
- focar(y*TAM+x,true);
+ const y=Math.floor(atual/jogo.tam)+d[0],x=atual%jogo.tam+d[1];
+ if(y<0||x<0||y>=jogo.tam||x>=jogo.tam)return;
+ focar(y*jogo.tam+x,true);
  if(origem!==null)mostrar(origem,cursor);
 });
 $('ajuda-abre').addEventListener('click',()=>$('ajuda').showModal());

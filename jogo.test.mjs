@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TEMAS } from './temas.mjs';
-import { TAM, dataBrasilia, normalizar, criarGrade, trecho, reconhecer } from './jogo.mjs';
+import { TAM, tamanhoGrade, dataBrasilia, normalizar, criarGrade, trecho, reconhecer } from './jogo.mjs';
 test('a virada segue Brasília, não UTC',()=>{
  assert.equal(dataBrasilia(new Date('2026-12-10T02:59:59Z')),'2026-12-09');
  assert.equal(dataBrasilia(new Date('2026-12-10T03:00:00Z')),'2026-12-10');
@@ -28,10 +28,18 @@ test('os 64 temas têm vocabulário utilizável e 730 edições podem ser resolv
  }
  for(let i=0;i<730;i++){
   const data=new Date(Date.UTC(2026,11,9+i)).toISOString().slice(0,10),p=criarGrade(data);
-  assert.equal(p.cells.length,169); assert.equal(p.words.length,10);
+  assert.equal(p.cells.length,tamanhoGrade(data)**2); assert.equal(p.words.length,10);
   for(const w of p.words){
    assert.equal(w.caminho.map(c=>p.cells[c]).join(''),w.id,p.data);
-   assert.deepEqual(trecho(w.caminho[0],w.caminho.at(-1)),w.caminho);
+   assert.deepEqual(trecho(w.caminho[0],w.caminho.at(-1),p.tam),w.caminho);
   }
  }
+});
+test('edições antigas usam 13 colunas, e as novas preservam todos os tipos de direção em 16',()=>{
+ const antiga=criarGrade('2026-12-09'), ampla=criarGrade('2026-12-10');
+ assert.equal(antiga.tam,13);assert.equal(ampla.tam,16);
+ const direcoes=new Set(ampla.words.map(w=>w.caminho[1]-w.caminho[0]));
+ assert.equal(direcoes.size,8);
+ const posicoes=ampla.words.flatMap(w=>w.caminho);
+ assert.ok(new Set(posicoes).size / posicoes.length > .9);
 });

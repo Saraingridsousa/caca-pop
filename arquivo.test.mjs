@@ -27,3 +27,10 @@ test('o progresso antigo permanece e o arquivo salva cada dia separado',()=>{
  assert.deepEqual(carregarProgresso(s,'2026-12-09'),[[70,76],[0,1]]);
  assert.deepEqual(carregarProgresso(null,'2026-12-09'),[]);
 });
+test('o armazenamento aceita posições extras somente nas edições mais amplas',()=>{
+ const s=fake();
+ guardarProgresso(s,'2026-12-10',[[240,255],[1,256]]);
+ assert.deepEqual(carregarProgresso(s,'2026-12-10'),[[240,255]]);
+ guardarProgresso(s,'2026-12-09',[[240,255],[160,168]]);
+ assert.deepEqual(carregarProgresso(s,'2026-12-09'),[[160,168]]);
+});

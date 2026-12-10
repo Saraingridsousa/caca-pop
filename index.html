@@ -7,9 +7,9 @@
 <meta name="description" content="CaçaPop! Um caça-palavras em português, com dez palavras novas por dia e uma internet cor-de-rosa.">
 <title>CaçaPop! — Caça-palavras diário</title>
 <link rel="icon" href="pixel.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <link rel="stylesheet" href="calendario.css">
-<script type="module" src="app.mjs?v=2"></script>
+<script type="module" src="app.mjs?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#tabuleiro">Pular para o tabuleiro</a>
@@ -27,7 +27,7 @@
 <div class="titlebar"><span><b aria-hidden="true">▦</b> TABULEIRO.EXE</span><span class="windows" aria-hidden="true"><i>–</i><i>□</i><i>×</i></span></div>
 <div class="game-top"><div><p class="micro" id="sobre-rotulo">TEMA DE HOJE</p><h2 id="sobre-tema" tabindex="-1">Carregando…</h2></div><button type="button" class="button help" id="ajuda-abre"><span aria-hidden="true">?</span> Como jogar</button></div>
 <div class="board-shell"><div id="tabuleiro" class="board" role="group" tabindex="-1" aria-label="Tabuleiro de caça-palavras" aria-describedby="toque-dica"></div></div>
-<div class="game-footer"><p id="toque-dica"><span aria-hidden="true">↗</span> Arraste ou toque na primeira e na última letra.</p><span class="board-size" aria-hidden="true">13 × 13</span><a class="button lista-atalho" href="#titulo-lista">Palavras ↓</a></div>
+<div class="game-footer"><p id="toque-dica"><span aria-hidden="true">↗</span> Arraste ou toque na primeira e na última letra.</p><span class="board-size" id="medida-grade" aria-hidden="true">13 × 13</span><a class="button lista-atalho" href="#titulo-lista">Palavras ↓</a></div>
 <p class="sr-only" id="avisos" role="status" aria-atomic="true"></p>
 <noscript><p class="no-js">Ative o JavaScript para jogar o desafio diário.</p></noscript>
 </section>

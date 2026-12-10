@@ -11,8 +11,9 @@ with sync_playwright() as p:
  for w,h,touch in [(320,720,True),(390,844,True),(768,1024,True),(1194,834,True),(1366,1024,True),(1366,900,False)]:
   ctx=chromium.new_context(viewport={'width':w,'height':h},has_touch=touch,is_mobile=touch,timezone_id='America/Sao_Paulo')
   page=ctx.new_page(); errs=[];page.on('pageerror',lambda e: errs.append(str(e)))
+  page.clock.install(time='2026-12-10T23:58:00Z')
   page.goto(origin)
-  expect(page.locator('.cell')).to_have_count(169)
+  expect(page.locator('.cell')).to_have_count(256)
   expect(page.locator('#palavras li')).to_have_count(10)
   assert page.evaluate('document.documentElement.clientWidth===document.documentElement.scrollWidth'),w
   jogo=page.locator(".game").bounding_box()

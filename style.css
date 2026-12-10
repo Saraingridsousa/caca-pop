@@ -50,7 +50,7 @@ h1,h2,p{margin:0}
 .help{white-space:nowrap}
 .help span{display:inline-grid;place-items:center;background:#7756b0;color:white;border-radius:50%;height:15px;width:15px;margin-right:2px}
 .board-shell{width:min(100% - 28px,744px);margin:0 auto;padding:5px;background:#d8c7f4;border:1px solid #8168ab;box-shadow:inset 1px 1px #fff}
-.board{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none;width:100%;max-width:none;scroll-margin-block:14px}
+.board{display:grid;grid-template-columns:repeat(var(--colunas,13),minmax(0,1fr));gap:2px;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none;width:100%;max-width:none;scroll-margin-block:14px}
 .cell{padding:0;aspect-ratio:1.12;width:100%;min-width:0;min-height:0;display:grid;place-items:center;font:800 clamp(.84rem,1.85vw,1.4rem)/1 var(--mono);color:#362357;border:1px solid #dbcdf0;background:#fdfaff;touch-action:none}
 .cell.preview{background:#d3b8ff;border-color:#8c62cf;color:#412467}
 .cell.found{background:var(--found,#bcefd6);border-color:#907f9e}
