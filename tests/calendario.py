@@ -36,6 +36,7 @@ with sync_playwright() as playwright:
     expect(calendario).not_to_be_visible()
     expect(pagina.locator("#data")).to_have_attribute("datetime", "2026-12-08")
     expect(pagina.locator("#total")).to_have_text("0/10")
+    expect(pagina.locator(".cell")).to_have_count(169)
     caminho = pagina.evaluate("""async () => {
         const { criarGrade } = await import('./jogo.mjs');
         return criarGrade('2026-12-08').words[0].caminho;
